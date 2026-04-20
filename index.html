@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mouse LERP Practice</title>
+<style>
+canvas{
+border:2px solid black;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Mouse LERP Practice</h2>
+<canvas id="canvas" width="600" height="400"></canvas>
+
+<script>
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let mouseX = 300;
+let mouseY = 200;
+
+let circleX = 300;
+let circleY = 200;
+
+const lerpFactor = 0.05;
+
+canvas.addEventListener("mousemove", function(e){
+
+const rect = canvas.getBoundingClientRect();
+mouseX = e.clientX - rect.left;
+mouseY = e.clientY - rect.top;
+
+});
+
+function lerp(start, end, t){
+return start + (end - start) * t;
+}
+
+function animate(){
+
+circleX = lerp(circleX, mouseX, lerpFactor);
+circleY = lerp(circleY, mouseY, lerpFactor);
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.beginPath();
+ctx.arc(circleX, circleY, 20, 0, Math.PI*2);
+ctx.fillStyle = "blue";
+ctx.fill();
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
